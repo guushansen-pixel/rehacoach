@@ -98,7 +98,7 @@ const SEED = [
 const DEFAULT_SETTINGS = { schema: 1, sound: true, vibrate: true, lastExport: null, seen: false };
 let saveOk = true;
 function load(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
-function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { saveOk = false; } }
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { saveOk = false; } healthOsPush(); }
 const db = { settings: Object.assign({}, DEFAULT_SETTINGS, load(K.set, {})), exercises: load(K.ex, null), sessions: load(K.ses, []) };
 if (!db.exercises) { db.exercises = JSON.parse(JSON.stringify(SEED)); store(K.ex, db.exercises); }
 function saveAll() { store(K.set, db.settings); store(K.ex, db.exercises); store(K.ses, db.sessions); }
@@ -517,6 +517,21 @@ function rcTests() {
 window.rcTests = rcTests;
 if (/[?&]debug=1/.test(location.search)) window.RC_TEST = rcTests();
 route();
+
+// ---- Health-OS-Tagesbericht: heutigen Export still an HealthLog geben ----
+// (android-src/HealthOsBridge.java -> window.HealthOS). Ohne HealthLog passiert nichts.
+var hosTimer = 0;
+function healthOsPush() {
+  if (!window.HealthOS) return;
+  clearTimeout(hosTimer);
+  hosTimer = setTimeout(function () { try { var t = healthOsToday(); if (t) window.HealthOS.send(today(), t); } catch (e) { /* nie die App stoeren */ } }, 1500);
+}
+function healthOsToday() {
+  const t = today();
+  return db.sessions.filter(s => s.date === t && s.endedAt).map(rehaText)
+    .concat(db.sessions.filter(s => s.morgenDatum === t && s.morgen != null).map(morningText)).join('\n\n');
+}
+setTimeout(healthOsPush, 3000);   // auch beim Start: was heute schon da ist
 </script>
 </body>
 </html>

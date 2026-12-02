@@ -60,3 +60,9 @@ während der Einheit, Zwischenablage.
 Offen bei Daniel: Welche Übungen und Lasten er wirklich macht, weiß ich
 nicht (sie stammen aus einem anderen Chat). Er muss die Vorschläge ersetzen.
 Gym-Coach enthält bewusst keine Ellbogen-Reha-Übung, die Reha läuft nur hier.
+
+Health-OS-Tagesbericht (2026-12-02): `android-src/HealthOsBridge.java` (Kopie aus
+`../health-logger`, dort das Original) liefert den heutigen Export beim
+Speichern still an HealthLog (`healthOsToday()` am Ende der Web-App). Format
+des Exports nicht aendern, ohne den Debrief-Skill mitzuziehen. Am Geraet
+ungetestet.

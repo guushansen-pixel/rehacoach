@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1 (code 2) – 2026-12-02
+
+- **Health-OS-Tagesbericht:** Reha-Coach legt den heutigen Export beim Speichern still in HealthLogs Briefkasten (`android-src/HealthOsBridge.java`, Kopie aus `../health-logger`, `window.HealthOS.send`), 1,5 s verzögert, auch einmal beim Start. Ohne HealthLog passiert nichts. Der Wrapper bindet die Klasse ein und macht HealthLog per `<queries>` sichtbar. Inhalt: heutige Einheiten (`rehaText`) und der Morgen-Check, der heute fällig war (`morningText`).
+
 ## 1.0 (code 1) – 2026-11-15
 
 Erste Version.
